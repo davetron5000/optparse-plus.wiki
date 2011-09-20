@@ -9,7 +9,6 @@ Make it easy to write a robust, well-tested, simple command-line app
 * Enable a canonical structure for a command-line app
 * Make it easier to test-drive a command-line app than hack one up
 * Make it easy to execute system commands in a fault-tolerant way
-* Provide code that can be used by GLI
 
 ## Canonical structure
 
@@ -79,3 +78,85 @@ def run
 end
 ```
 
+## Test-drive
+
+We already have scaffolding that sets up unit tests and acceptance tests.  We also have some cucumber steps for an opinionated app.
+
+Given the canonical structure, we want tests to help assert those things.  
+
+```Ruby
+require 'methadone/test'
+
+def test_something
+  call_main :options => opts, :args => args # => calls the main block
+  assert_exited 4
+  assert_stdout_contains "foo"
+  assert_stderr_contains "bar"
+end
+```
+
+Anything beyond this should be testable via normal means
+
+## Execute system commands
+
+We want the seamlessness of `FileUtils` but with more predictable error handling
+
+`require`ing `methadone` will include a module that includes a series of proxies.
+
+```Ruby
+require 'methadone'
+
+mkdir_p 'foo' # => proxy to FileUtils
+sh 'ls -l'    # => proxy to Methadone
+```
+
+```Ruby
+require 'methadone'
+
+class MyApp
+  def sh
+    # My custom code
+  end
+end
+
+proxies = [FileUtils,MyApp,Methadone]
+
+mkdir_p 'foo' # => proxy to FileUtils
+sh 'ls -l'    # => proxy to MyApp
+```
+
+All proxies will trap exceptions and cause the called method to return true or false, based on the exception that was caught, e.g.
+
+```Ruby
+def method_missing(method,*args)
+  begin
+    call_method(method,args)
+    true
+  rescue Exception => ex
+    $exception = ex
+    false
+  end
+end
+
+rm_rf "/foo" or raise "Problem: #{$exception.message}"
+```
+
+Perhaps:
+
+```Ruby
+handle do |command,args,exception|
+end
+
+def handle(&block)
+  @handler = block
+end
+
+def method_missing(method,*args)
+  begin
+    call_method(method,args)
+    true
+  rescue Exception => ex
+    @handler.call(method,args,ex)
+  end
+end
+```
