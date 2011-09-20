@@ -103,6 +103,42 @@ Anything beyond this should be testable via normal means
 
 We want the seamlessness of `FileUtils` but with more predictable error handling
 
+### A nicer `sh`
+
+We want a fluent interface to running commands, similar to `%x[]`, however we want to make error handling and logging more
+transparent.  In general:
+
+* A failed external command should have its `stdout` logged to INFO and its `stderr` logged to ERROR
+* A successful external command should have its `stdout` logged to DEBUG and its `stderr` logged to WARN
+* We want to make it easy to access these streams in place of, or in addition to, logging
+
+```Ruby
+sh "some_command" # => runs some_command
+                  #    if nonzero -> log appropriately and then continue
+                  #    if zero    -> log appropriately and continute
+
+sh! "some_command" # => runs some_command
+                   #    if nonzero -> log appropriately and then raise
+                   #    if zero    -> log appropriately and continute
+
+sh "some_command" do |stdout|
+  # => runs some_command
+  # => if nonzero log appropriately, skip this block (raise if sh! form)
+  # => if zero log stderr, pass stdout to this block
+end
+
+sh "some_command" do |stdout,stderr,status|
+  # => No automatic stuff; does what Open3.capture3 does
+end
+
+sh "some_command|" do |stdout_io|
+  # => runs some_command
+  # => stream stdout via `stdout`
+  #    (not sure how possible this is or how to handle exceptions)
+end
+
+### `FileUtils` and the like
+
 `require`ing `methadone` will include a module that includes a series of proxies.
 
 ```Ruby
