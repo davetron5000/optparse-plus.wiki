@@ -136,6 +136,7 @@ sh "some_command|" do |stdout_io|
   # => stream stdout via `stdout`
   #    (not sure how possible this is or how to handle exceptions)
 end
+```
 
 ### `FileUtils` and the like
 
