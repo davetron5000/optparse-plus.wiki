@@ -27,14 +27,14 @@ options do
   end
 end 
 
-run
+go!
 ```
 
 Here's how this would work:
 
 * `main` - a block that's called by `run` to execute the main code
 * `options` - very lightweight sugar that proxies to `OptionParser`.  We proxy `on` to do canonical things unless the developer wants to be fancy
-* `run` - executes `main`, handles exceptions, and raises a `SystemExit` based on what happens
+* `go!` - executes `main`, handles exceptions, and raises a `SystemExit` based on what happens
 
 ### `main`
 
@@ -60,21 +60,9 @@ def on(*args,&block)
 end
 ```
 
-### `run`
+### `go!`
 
-```Ruby
-def run
-  begin
-    options.top.select { |o| o.desc.empty? }.each do |no_doc|
-      warn "You didn't document #{no_doc.short}!"
-    end
-    options.parse!(ARGV)
-    main_block.call(*ARGV)
-  rescue
-    raise SystemExit
-  end
-end
-```
+See [the implementation](https://github.com/davetron5000/methadone/blob/master/lib/methadone/main.rb#L51)
 
 ### Scaffolding/Generation
 
