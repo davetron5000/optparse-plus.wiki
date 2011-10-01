@@ -38,7 +38,7 @@ Here's how this would work:
 
 ### `main`
 
-This merely needs to hold the block given to it
+See [the implementation](https://github.com/davetron5000/methadone/blob/master/lib/methadone/main.rb#L41)
 
 ### `options`
 
@@ -66,11 +66,11 @@ See [the implementation](https://github.com/davetron5000/methadone/blob/master/l
 
 ### Scaffolding/Generation
 
-We alrady have the `methadone` app to generate a decent start of a project.  It might need further enhancements as we go.
+[Done](https://github.com/davetron5000/methadone/blob/master/bin/methadone)
 
 ## Test-drive
 
-We already have scaffolding that sets up unit tests and acceptance tests.  We also have some cucumber steps for an opinionated app.
+We already have [scaffolding that sets up unit tests and acceptance tests](https://github.com/davetron5000/methadone/blob/master/bin/methadone).  We also have some [cucumber steps for an opinionated app](https://github.com/davetron5000/methadone/blob/master/lib/methadone/cucumber.rb).
 
 Given the canonical structure, we want tests to help assert those things.  
 
