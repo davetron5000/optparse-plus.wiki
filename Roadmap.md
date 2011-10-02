@@ -15,17 +15,18 @@ Make it easy to write a robust, well-tested, simple command-line app
 
 require 'my_app'
 
-main do |options,each,arg,declared|
+main do |each,arg,declared|
   # main code
 end
 
-options do 
-  on("-a","Some option") # => sets options[:a] to true if specified
-  on("-f FILE","Some file") # => sets options[:f] to the file
-  on("-v") do 
-    # => do what you'd normally do with OptionParser
-  end
-end 
+on("-a","Some option") # => sets options[:a] to true if specified
+on("-f FILE","Some file") # => sets options[:f] to the file
+on("-v") do 
+  # => do what you'd normally do with OptionParser
+end
+
+arg :some_arg
+arg :files, :many
 
 go!
 ```
@@ -40,25 +41,9 @@ Here's how this would work:
 
 See [the implementation](https://github.com/davetron5000/methadone/blob/master/lib/methadone/main.rb#L41)
 
-### `options`
+### `on`
 
-This requires some `class_eval` shenanigans so that `on` will work as advertised, as well as all the rest of the `OptionParser` API.
-
-#### `on`
-
-Something like this:
-
-```Ruby
-def on(*args,&block)
-  if block
-    opts.on(*args,&block)
-  else
-    opts.on(*args) do |argument|
-      options[args[0].to_sym] = argument
-    end
-  end
-end
-```
+See [the implementation](https://github.com/davetron5000/methadone/blob/master/lib/methadone/main.rb#L144)
 
 ### `go!`
 
@@ -242,7 +227,7 @@ end
 
 ## How to get there
 
-1. Get the canonical structure stuff in place
+1. ~~Get the canonical structure stuff in place~~
 2. Testing support
 3. Simplified external command execution
 4. `FileUtils` proxying stuff
