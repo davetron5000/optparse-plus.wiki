@@ -55,9 +55,9 @@ See [the implementation](https://github.com/davetron5000/methadone/blob/master/l
 
 ## Test-drive
 
-We already have [scaffolding that sets up unit tests and acceptance tests](https://github.com/davetron5000/methadone/blob/master/bin/methadone).  We also have some [cucumber steps for an opinionated app](https://github.com/davetron5000/methadone/blob/master/lib/methadone/cucumber.rb).
+~~We already have [scaffolding that sets up unit tests and acceptance tests](https://github.com/davetron5000/methadone/blob/master/bin/methadone).  We also have some [cucumber steps for an opinionated app](https://github.com/davetron5000/methadone/blob/master/lib/methadone/cucumber.rb).~~
 
-Given the canonical structure, we want tests to help assert those things.  
+~~Given the canonical structure, we want tests to help assert those things.~~
 
 ```Ruby
 require 'methadone/test'
@@ -70,7 +70,9 @@ def test_something
 end
 ```
 
-Anything beyond this should be testable via normal means
+~~Anything beyond this should be testable via normal means~~
+
+The only things in the executable should be the UI and calling out to unit-tested code, so I think Aruba etc. can cover this stuff.  So, what's proposed here isn't needed.
 
 ## Execute system commands
 
