@@ -91,16 +91,23 @@ transparent.  In general:
 sh "some_command" # => runs some_command
                   #    if nonzero -> log appropriately and then continue
                   #    if zero    -> log appropriately and continute
+                  #    returns exit code
 
 sh! "some_command" # => runs some_command
                    #    if nonzero -> log appropriately and then raise
                    #    if zero    -> log appropriately and continute
+                   #    returns 0
+
+desc "Trying to scp stuff to the dev server"
+sh "scp /tmp/files dev:/tmp/files" # => runs the command
+                                   # if fails, raise includes the "desc" message
 
 sh "some_command" do |stdout|
   # => runs some_command
   # => if nonzero log appropriately, skip this block (raise if sh! form)
   # => if zero log stderr, pass stdout to this block
 end
+# sets $!
 
 sh "some_command" do |stdout,stderr,status|
   # => No automatic stuff; does what Open3.capture3 does
@@ -122,6 +129,13 @@ require 'methadone'
 
 mkdir_p 'foo' # => proxy to FileUtils
 sh 'ls -l'    # => proxy to Methadone
+```
+
+Or, we get crazy:
+
+```Ruby
+mkdir_p 'foo' # => proxy to FileUtils
+git :checkout "-b" "my-new-branch" # => method_missing's this into sh "git checkout -b my-new-branch"
 ```
 
 ```Ruby
