@@ -135,7 +135,7 @@ Or, we get crazy:
 
 ```Ruby
 mkdir_p 'foo' # => proxy to FileUtils
-git :checkout "-b" "my-new-branch" # => method_missing's this into sh "git checkout -b my-new-branch"
+git :checkout, "-b", "my-new-branch" # => method_missing's this into sh "git checkout -b my-new-branch"
 ```
 
 ```Ruby
