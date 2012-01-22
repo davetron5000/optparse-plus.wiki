@@ -1,3 +1,5 @@
+The 1.0 Milestone: https://github.com/davetron5000/methadone/issues?milestone=1&state=open is more official than this.
+
 This is a brain dump of what methadone is about and where it's gonna go.
 
 ## Goal
