@@ -218,4 +218,4 @@ thus you can organize it however you'd like.
 You've noticed that we've been punting on a few things that we've seen, most recently, the module `Methadone::CLILogging`.  At
 this point, you know enough to effectively use Methadone to make awesome command-line apps.  In the next section, we'll take a
 closer look at how logging and debugging work with a Methadone app, which will clear up a few details that we've glossed over.
-Let's learn about [logging and debugging](https://github.com/davetron5000/methadone/wiki/Tutorial_LoggingDebugging).
+Let's learn about [logging and debugging](https://github.com/davetron5000/methadone/wiki/Tutorial_LoggingAndDebugging).
