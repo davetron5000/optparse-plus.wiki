@@ -1,4 +1,5 @@
-# Awesome Ruby Command Line Apps with Methadone
+# Tutorial
+## Awesome Ruby Command Line Apps with Methadone
 
 Kick the bash habit, and make all your command-line apps with Ruby.  
 

@@ -1,4 +1,4 @@
-# Bootstrapping our app
+# Tutorial: Bootstrapping our app
 
 One thing that's great about writing a webapp with Ruby on Rails is that, with one command, you have a skeleton app, including
 a fully functional test framework set up.  You can start writing tests immediately.  There's no common equivalent for a
@@ -174,3 +174,5 @@ going.  Since this scenario passes, that means that we already have the cucumber
 combination of Aruba and Methadone results in a lot of pre-defined steps that make acceptance testing a snap.
 
 In the next section, we'll expand this scenario to create the user interface we'll need to get our app going.
+
+Let's [go](https://github.com/davetron5000/methadone/wiki/Tutorial_UI)
