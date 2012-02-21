@@ -1,1 +1,1 @@
-Welcome to the methadone wiki!
+[[Tutorial]]
