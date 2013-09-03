@@ -60,7 +60,7 @@ generally keep the log level higher, to reduce log noise.  This is a powerful to
 require any code changes.
 
 Let's enhance `bin/fullstop` to log more things, and examine what's going on.  First, we'll add an info message to our executable
-that indicates that everything worked. Generally, you don't want to add noisy messages like this (see [my book][clibook] for a
+that indicates that everything worked. Generally, you don't want to add noisy messages like this (see [my book](clibook) for a
 deeper discussion as to why), however for demonstration purposes, it should be OK.  Here's just the `main` block with our
 additional logging:
 
@@ -206,7 +206,7 @@ messages are formatted with date and time stamps, as you'd expect in a log.
 
 Note that if you want a normal Ruby logger (or want to use the Rails logger in a Rails environment), you can still get the
 benefits of `Methadone::CLILogging` without being required to use the `Methadone::CLILogger`.  I've used this to great affect to
-use the thread-safe [Log4r][log4r] logger in a JRuby app.  Let's change `bin/fullstop` to use a plain Ruby Logger instead of
+use the thread-safe [Log4r](log4r) logger in a JRuby app.  Let's change `bin/fullstop` to use a plain Ruby Logger instead of
 Methadone's fancy logger.
 
 We just need to change one line in `bin/fullstop`, to call `change_logger` inside our `main` block:
@@ -300,7 +300,7 @@ Error running 'git clone file:///tmp/dotfiles.git'
 ```
 
 Occasionally, you might *always* want the exceptions to leak through.  For example, if your app is being run as part of some
-other system that you don't have precise control over, such as [monit][monit], the backtrace will tell you what went wrong if the
+other system that you don't have precise control over, such as [monit](monit), the backtrace will tell you what went wrong if the
 system can't properly start your app.  In this case, use the method `leak_exceptions` to permanently show the backtrace.  Note that this method will only leak exceptions that *aren't* of type `Methadone::Error`.
 
 ## Conclusion
@@ -308,9 +308,9 @@ system can't properly start your app.  In this case, use the method `leak_except
 Wow, what a whirlwind tour we've had!  Hopefully, you've gained some confidence in writing command-line apps, and know the
 features Methadone provides to make it a snap.
 
-This is just the tip of the iceberg; [my book][clibook] covers the topic of command-line application development in Ruby in much
+This is just the tip of the iceberg; [my book](clibook) covers the topic of command-line application development in Ruby in much
 more detail.
 
 There's also more to Methadone than we've been able to cover here; the Rubydoc is extensive and up-to-date, so spend a few
-minutes bouncing around to see what else there is.  And, feel free to [log issues][issues] or submit pull requests on the
-[Github page][methadone-github].
+minutes bouncing around to see what else there is.  And, feel free to [log issues](issues) or submit pull requests on the
+[Github page](methadone-github).
