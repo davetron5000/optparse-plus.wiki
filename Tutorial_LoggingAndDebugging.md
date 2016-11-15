@@ -8,7 +8,7 @@ When trying to figure out what's going on with our apps, be it in development or
 statements, like so:
 
 ```ruby
-if sh "rsync /apps/my_app/ backup-srv:/apps/my_app" == 0
+if sh("rsync /apps/my_app/ backup-srv:/apps/my_app") == 0
   puts "rsync successful"
   # do other things
 else
@@ -32,7 +32,7 @@ We've seen the module `Methadone::CLILogging` before.  This module can be mixed 
 In a Methadone app, most output should be done using the logger.  The above code would look like so:
 
 ```ruby
-if sh "rsync /apps/my_app/ backup-srv:/apps/my_app" == 0
+if sh("rsync /apps/my_app/ backup-srv:/apps/my_app") == 0
   debug "rsync successful"
   # do other things
 else
