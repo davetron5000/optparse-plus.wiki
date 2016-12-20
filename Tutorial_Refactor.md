@@ -16,7 +16,7 @@ main do |repo_url|
       warn "deleting #{basedir} before cloning"
       FileUtils.rm_rf basedir
     end
-    if sh("git clone #{repo_url}") == 0
+    if sh("git clone --quiet #{repo_url}") == 0
       Dir.entries(basedir).each do |file|
         next if file == '.' || file == '..' || file == '.git'
         source_file = File.join(basedir,file)
@@ -62,7 +62,7 @@ def self.clone_repo(repo_url,force)
     warn "deleting #{repo_dir} before cloning"
     FileUtils.rm_rf repo_dir
   end
-  unless sh("git clone #{repo_url}") == 0
+  unless sh("git clone --quiet #{repo_url}") == 0
     exit_now!("checkout dir already exists, use --force to overwrite")
   end
   repo_dir
@@ -141,7 +141,7 @@ module Fullstop
         warn "deleting #{repo_dir} before cloning"
         FileUtils.rm_rf repo_dir
       end
-      unless sh("git clone #{repo_url}") == 0
+      unless sh("git clone --quiet #{repo_url}") == 0
         exit_now!("checkout dir already exists, use --force to overwrite")
       end
       Repo.new(repo_dir)
