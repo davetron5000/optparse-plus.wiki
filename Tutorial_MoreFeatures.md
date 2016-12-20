@@ -212,7 +212,7 @@ class App
     #         vvv
     Dir.chdir options['checkout-dir'] do
       #       ^^^
-      sh "git clone #{repo_url}"
+      sh "git clone --quiet #{repo_url}"
       basedir = repo_url.split(/\//)[-1].gsub(/\.git$/,'')
       Dir.entries(basedir).each do |file|
         next if file == '.' || file == '..' || file == '.git'
@@ -488,7 +488,7 @@ class App
     
     Dir.chdir options['checkout-dir'] do
       #                              vvv
-      if sh("git clone #{repo_url}") == 0
+      if sh("git clone --quiet #{repo_url}") == 0
         #                            ^^^
         basedir = repo_url.split(/\//)[-1].gsub(/\.git$/,'')
         Dir.entries(basedir).each do |file|
@@ -576,7 +576,7 @@ main do |repo_url|
   
   Dir.chdir options['checkout-dir'] do
     # vvv
-    sh! git clone #{repo_url}", :on_fail => "checkout dir already exists, use --force to overwrite"
+    sh! git clone --quiet #{repo_url}", :on_fail => "checkout dir already exists, use --force to overwrite"
     # ^^^
     basedir = repo_url.split(/\//)[-1].gsub(/\.git$/,'')
     Dir.entries(basedir).each do |file|
@@ -617,7 +617,7 @@ class App
         FileUtils.rm_rf basedir
       end
       # ^^^
-      if sh("git clone #{repo_url}") == 0
+      if sh("git clone --quiet #{repo_url}") == 0
         Dir.entries(basedir).each do |file|
           next if file == '.' || file == '..' || file == '.git'
           source_file = File.join(basedir,file)
