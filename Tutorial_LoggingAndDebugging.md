@@ -98,7 +98,7 @@ module Fullstop
         warn "deleting #{repo_dir} before cloning"
         FileUtils.rm_rf repo_dir
       end
-      if sh("git clone #{repo_url}") == 0
+      if sh("git clone --quiet #{repo_url}") == 0
         exit_now!(1,"checkout dir already exists, use --force to overwrite")
       end
       Repo.new(repo_dir)
@@ -288,15 +288,15 @@ Error output of 'git clone file:///tmp/dotfiles.git': fatal: destination path 'd
 Output of 'git clone file:///tmp/dotfiles.git': 
 Error running 'git clone file:///tmp/dotfiles.git'
 /Users/davec/.rvm/gems/ruby-1.9.3-p0@methadone-tutorial/gems/methadone-1.0.0.rc2/lib/methadone/exit_now.rb:21:in `exit_now!': checkout dir already exists, use --force to overwrite (Methadone::Error)
-	from /Users/davec/Projects/methadone/tutorial/code/fullstop/lib/fullstop/repo.rb:18:in `clone_from'
-	from bin/fullstop:16:in `block (2 levels) in <class:App>'
-	from bin/fullstop:15:in `chdir'
-	from bin/fullstop:15:in `block in <class:App>'
-	from /Users/davec/.rvm/gems/ruby-1.9.3-p0@methadone-tutorial/gems/methadone-1.0.0.rc2/lib/methadone/main.rb:273:in `call'
-	from /Users/davec/.rvm/gems/ruby-1.9.3-p0@methadone-tutorial/gems/methadone-1.0.0.rc2/lib/methadone/main.rb:273:in `call_main'
-	from /Users/davec/.rvm/gems/ruby-1.9.3-p0@methadone-tutorial/gems/methadone-1.0.0.rc2/lib/methadone/main.rb:147:in `go!'
-	from bin/fullstop:42:in `<class:App>'
-	from bin/fullstop:8:in `<main>'
+  from /Users/davec/Projects/methadone/tutorial/code/fullstop/lib/fullstop/repo.rb:18:in `clone_from'
+  from bin/fullstop:16:in `block (2 levels) in <class:App>'
+  from bin/fullstop:15:in `chdir'
+  from bin/fullstop:15:in `block in <class:App>'
+  from /Users/davec/.rvm/gems/ruby-1.9.3-p0@methadone-tutorial/gems/methadone-1.0.0.rc2/lib/methadone/main.rb:273:in `call'
+  from /Users/davec/.rvm/gems/ruby-1.9.3-p0@methadone-tutorial/gems/methadone-1.0.0.rc2/lib/methadone/main.rb:273:in `call_main'
+  from /Users/davec/.rvm/gems/ruby-1.9.3-p0@methadone-tutorial/gems/methadone-1.0.0.rc2/lib/methadone/main.rb:147:in `go!'
+  from bin/fullstop:42:in `<class:App>'
+  from bin/fullstop:8:in `<main>'
 ```
 
 Occasionally, you might *always* want the exceptions to leak through.  For example, if your app is being run as part of some
