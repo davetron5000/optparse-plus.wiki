@@ -287,7 +287,7 @@ class App
     
     # vvv
     Dir.chdir ENV['HOME'] do
-      sh "git clone #{repo_url}"
+      sh "git clone --quiet #{repo_url}"
     end
     # ^^^
   end
@@ -380,7 +380,7 @@ class App
   main do |repo_url|
     
     Dir.chdir ENV['HOME'] do
-      sh "git clone #{repo_url}"
+      sh "git clone --quiet #{repo_url}"
       basedir = repo_url.split(/\//)[-1].gsub(/\.git$/,'')
       # vvv
       Dir.entries(basedir).each do |file|
