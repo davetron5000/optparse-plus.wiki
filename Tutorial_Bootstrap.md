@@ -2,26 +2,26 @@
 
 One thing that's great about writing a webapp with Ruby on Rails is that, with one command, you have a skeleton app, including
 a fully functional test framework set up.  You can start writing tests immediately.  There's no common equivalent for a
-command-line app, which is what Methadone aims to provide.
+command-line app, which is what optparse-plus aims to provide.
 
-Methadone will also bootstrap other aspects of your app, such a `Rakefile`, a gemspec, a shell of an executable, a license, and a
-README.  First, let's install Methadone via RubyGems (note that if your aren't using rvm, you may need to use `sudo` to install
+optparse-plus will also bootstrap other aspects of your app, such a `Rakefile`, a gemspec, a shell of an executable, a license, and a
+README.  First, let's install optparse-plus via RubyGems (note that if your aren't using rvm, you may need to use `sudo` to install
 gems):
 
 ```sh
-$ gem install methadone
-Fetching: methadone-1.0.0.gem (100%)
-Successfully installed methadone-1.0.0
+$ gem install optparse-plus
+Fetching: optparse-plus-3.0.0.gem (100%)
+Successfully installed optparse-plus-3.0.0
 1 gem installed
-Installing ri documentation for methadone-1.0.0...
-Installing RDoc documentation for methadone-1.0.0...
+Installing ri documentation for optparse-plus-3.0.0...
+Installing RDoc documentation for optparse-plus-3.0.0...
 ```
 
-Methadone comes bundled with a command-linen app that will do the bootstrapping:
+optparse-plus comes bundled with a command-linen app that will do the bootstrapping:
 
 ```sh
-$ methadone --help
-Usage: methadone [options] app_name
+$ optparse_plus --help
+Usage: optparse_plus [options] app_name
 
 Kick the bash habit by bootstrapping your Ruby command-line apps
 
@@ -34,16 +34,14 @@ Options:
         --log-level LEVEL            Set the logging level (debug|info|warn|error|fatal)
                                      (Default: info)
         --version                    Show help/version info
-
-Default values can be placed in the METHODONE_OPTS environment variable
 ```
 
-The app that we'll be building in this tutorial is be called `fullstop`, which is derived from the [British name][fullstop] for a period, which is the character used as a prefix to our dotfiles, and, is the reason they are called "dot" files in the first place.  Based on the command-line syntax for `methadone`, we can create our app right now with one simple command.  We'll use the Apache license as well as a README.
+The app that we'll be building in this tutorial is be called `fullstop`, which is derived from the [British name][fullstop] for a period, which is the character used as a prefix to our dotfiles, and, is the reason they are called "dot" files in the first place.  Based on the command-line syntax for `optparse_plus`, we can create our app right now with one simple command.  We'll use the Apache license as well as a README.
 
 [fullstop]: http://en.wikipedia.org/wiki/Full_stop
 
 ```sh
-$ methadone --readme --license apache fullstop
+$ optparse_plus --readme --license apache fullstop
 $ ls fullstop
 Gemfile           README.rdoc       bin/              
 fullstop.gemspec  test/             LICENSE.txt       
@@ -71,15 +69,15 @@ Installing rspec-mocks (2.8.0)
 Installing rspec (2.8.0) 
 Installing aruba (0.4.11) 
 Using bundler (1.0.21) 
-Installing methadone (0.5.1) 
-Using fullstop (0.0.1) from source at /Users/davec/Projects/methadone/tutorial/code/fullstop 
+Installing optparse-plus (3.0.0) 
+Using fullstop (0.0.1) from source at /Users/davec/Projects/optparse-plus/tutorial/code/fullstop 
 Installing rdoc (3.12) 
 Your bundle is complete! Use `bundle show [gemname]` to see where a bundled gem is installed.
 ```
 
 Your versions might not match up, but this should be more or less what you see.  The first thing you'll notice is that this seems
 like a *lot* of gems!  Most of them are brought in by our acceptance testing framework, [aruba][aruba], which is a library on top
-of [cucumber][cucumber] tailor-made for testing command-line apps.  Methadone also assumes  you'll be unit
+of [cucumber][cucumber] tailor-made for testing command-line apps.  optparse-plus also assumes  you'll be unit
 testing with `Test::Unit`, which is a fine default.   In fact, both unit and acceptance tests are set up for you and available
 via `rake` tasks.  Let's see them in action.
 
@@ -104,12 +102,12 @@ Finished tests in 0.000623s, 1605.1364 tests/s, 1605.1364 assertions/s.
 0m0.136s
 ```
 
-As you can see, we ran one unit test and one cucumber scenario.  These were provided by Methadone as placeholders for your tests.
-Just like what Ruby on Rails does when you create an app, Methadone has reduced the friction between your need to write software
+As you can see, we ran one unit test and one cucumber scenario.  These were provided by optparse-plus as placeholders for your tests.
+Just like what Ruby on Rails does when you create an app, optparse-plus has reduced the friction between your need to write software
 and your ability to do so.
 
-Methadone also generated a very basic scaffold of the command-line app itself.  It's in `bin` and is called `fullstop` (the
-argument we gave to `methadone`).  Let's run it now:
+optparse-plus also generated a very basic scaffold of the command-line app itself.  It's in `bin` and is called `fullstop` (the
+argument we gave to `optparse_plus`).  Let's run it now:
 
 ```sh
 $ bin/fullstop
@@ -120,7 +118,7 @@ from bin/fullstop:5:in `<main>'
 
 Oops!  What happened?  
 
-Methadone is encouraging you to develop your app with best practices, and one such practice is to not have
+optparse-plus is encouraging you to develop your app with best practices, and one such practice is to not have
 your executables mess with the load path.  In many Ruby command-line applications, you'll see code like this at the top of the
 file:
 
@@ -147,7 +145,7 @@ Not too bad!  We've got the makings of a reasonable help system, versioning supp
 Just remember to run the app with `bundle exec` while you're developing.  Remember, your users won't have to worry about as long
 as they installed it with RubyGems.
 
-Before we move on, let's look at the cucumber scenario that Methadone generated for us.  We're going to work "outside in" on our
+Before we move on, let's look at the cucumber scenario that optparse-plus generated for us.  We're going to work "outside in" on our
 app, so this will be a sneak peek at what we'll be doing next.
 
 ```sh
@@ -171,8 +169,8 @@ Feature: My bootstrapped app kinda works
 
 We probably won't keep this exactly scenario around, but it's a good demonstration of Aruba and Cucumber, and will help to get us
 going.  Since this scenario passes, that means that we already have the cucumber steps defined somewhere.  As we'll see, the
-combination of Aruba and Methadone results in a lot of pre-defined steps that make acceptance testing a snap.
+combination of Aruba and optparse-plus results in a lot of pre-defined steps that make acceptance testing a snap.
 
 In the next section, we'll expand this scenario to create the user interface we'll need to get our app going.
 
-Let's [go](https://github.com/davetron5000/methadone/wiki/Tutorial_UI)
+Let's [go](https://github.com/davetron5000/optparse-plus/wiki/Tutorial_UI)
