@@ -1,5 +1,5 @@
 # Tutorial
-## Awesome Ruby Command Line Apps with Methadone
+## Awesome Ruby Command Line Apps with optparse-plus
 
 Kick the bash habit, and make all your command-line apps with Ruby.  
 
@@ -13,17 +13,17 @@ was a gap between `OptionParser`, which is very powerful, yet verbose, and other
 [trollop]: http://trollop.rubyforge.org
 [thor]: http://www.github.com/wycats/thor
 
-I created Methadone to bridge that gap.  Methadone provides all the power of `OptionParser`, but has a simple, clean API.
-Methadone also includes additional tools and classes to make your command-line apps even better.
+I created optparse-plus to bridge that gap.  optparse-plus provides all the power of `OptionParser`, but has a simple, clean API.
+optparse-plus also includes additional tools and classes to make your command-line apps even better.
 
-This tutorial will show you how to make a simple command-line app using Methadone that will be easy-to-use, easy-to-maintain, and
+This tutorial will show you how to make a simple command-line app using optparse-plus that will be easy-to-use, easy-to-maintain, and
 fully tested.
 
 ## What you'll need
 
 You'll need an installation of Ruby and the ability to install Ruby gems.  I would recommend that you use rvm and a gemset to
 work through these, but they aren't required.  There's a decent [walkthrough][setup] on my book's website of setting this up the
-way I work.  Although Methadone works on most versions of Ruby, I would recommend you use Ruby
+way I work.  Although optparse-plus works on most versions of Ruby, I would recommend you use Ruby
 1.9.3, if you can.  If not, try to use an MRI Ruby as those versions (1.8.7, REE, 1.9.2, or 1.9.3) have the highest compatibility
 with other gems.
 
@@ -32,7 +32,7 @@ with other gems.
 ## How this is organized
 
 This is a tutorial for making a simple command-line app.  Unlike some tutorials and books, we will be working through this using
-a "test-first" approach.  One thing that Methadone tries to enable is using [TDD][tdd] for creating and writing your command-line
+a "test-first" approach.  One thing that optparse-plus tries to enable is using [TDD][tdd] for creating and writing your command-line
 app.  As such, we'll write tests as much as possible to drive our work.
 
 [tdd]: http://en.wikipedia.org/wiki/Test-driven_development
@@ -49,6 +49,6 @@ To set this up on a new computer, you have to checkout the repo, and symlink all
 files you have to update the repo and then check if any new files were added.  This is the sort of tedious manual process that is
 ripe for automation via a command-line app.
 
-We'll develop a simplified version to demonstrate how to use Methadone.
+We'll develop a simplified version to demonstrate how to use optparse-plus.
 
-Let's [get started](https://github.com/davetron5000/methadone/wiki/Tutorial_Bootstrap)
+Let's [get started](https://github.com/davetron5000/optparse-plus/wiki/Tutorial_Bootstrap)
